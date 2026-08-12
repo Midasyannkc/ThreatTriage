@@ -1,0 +1,20 @@
+threattriage:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../warehouse/threattriage.duckdb'
+      schema: main
+
+    # Production target: real Snowflake warehouse. Swap `dev` for `prod`
+    # and set these env vars; no model SQL changes needed.
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'THREATTRIAGE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'THREATTRIAGE_WH') }}"
+      schema: "{{ env_var('SNOWFLAKE_SCHEMA', 'ANALYTICS') }}"
+      threads: 4

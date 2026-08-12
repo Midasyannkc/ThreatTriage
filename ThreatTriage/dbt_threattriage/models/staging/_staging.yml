@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: alerts
+        description: "Spark-enriched security alert data."
+
+models:
+  - name: stg_alerts
+    description: "Cleaned, renamed one-to-one view over raw alerts."
+    columns:
+      - name: alert_id
+        tests:
+          - unique
+          - not_null
+      - name: is_true_positive
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]

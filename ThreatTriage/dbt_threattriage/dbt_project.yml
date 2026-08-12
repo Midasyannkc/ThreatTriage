@@ -1,0 +1,15 @@
+name: 'threattriage'
+version: '1.0.0'
+config-version: 2
+
+profile: 'threattriage'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  threattriage:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

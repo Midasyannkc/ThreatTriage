@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fct_alerts
+    description: "One row per alert with a governed composite priority score."
+    columns:
+      - name: alert_id
+        tests:
+          - unique
+          - not_null
+      - name: priority_score
+        tests:
+          - not_null
+
+  - name: mart_source_ip_risk
+    description: "Source-IP-level risk rollup for SOC analyst prioritization."
+    columns:
+      - name: src_ip
+        tests:
+          - unique
+          - not_null
